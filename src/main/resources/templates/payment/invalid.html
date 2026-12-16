@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{payment.title.invalid}">Noto'g'ri summa</title>
+</head>
+<body>
+<h2 th:text="#{payment.title.invalid}">Noto'g'ri summa</h2>
+<p th:text="${errorMessage}">Summa noto'g'ri kiritildi.</p>
+<br>
+<a th:href="@{/payments}" th:text="#{payment.back}">Orqaga</a>
+</body>
+</html>
