@@ -8,6 +8,27 @@
 <a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
 <h1 th:text="#{teacher.title}">Teachers</h1>
-
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>NAME</th>
+        <th>SUBJECT</th>
+        <th>EXPERIENCE</th>
+        <th>PHOTO</th>
+        <th>CV</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="teacher : ${teachers}" th:object="${teacher}">
+        <td th:text="*{id}"></td>
+        <td th:text="*{fullName}"></td>
+        <td th:text="*{subject}"></td>
+        <td th:text="*{experience}"></td>
+        <td><img th:if="*{photo}" th:src="@{/files/{n}(n=*{photo})}" width="60" alt=""></td>
+        <td><a th:if="*{cv}" th:href="@{/files/{n}(n=*{cv})}">CV</a></td>
+    </tr>
+    </tbody>
+</table>
 </body>
 </html>
