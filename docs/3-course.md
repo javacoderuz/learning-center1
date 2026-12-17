@@ -1,4 +1,4 @@
-# 3-o'quvchi — Kurslar (`/courses`)
+`# 3-o'quvchi — Kurslar (`/courses`)
 
 Sizning papkalaringiz: `uz/pdp/course`, `templates/course`, `i18n/course`
 Branch: `feature/course`
