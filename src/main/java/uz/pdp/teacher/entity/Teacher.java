@@ -14,5 +14,5 @@ public class Teacher {
     private String subject;
     private Integer experience;
     private String photo;
-    private String sv;
+    private String cv;
 }

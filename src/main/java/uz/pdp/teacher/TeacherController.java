@@ -16,9 +16,9 @@ public class TeacherController {
         this.teacherService = teacherService;
     }
 
-    @GetMapping("/teachers")
-    public Model list(Model model) {
+    @GetMapping
+    public String list(Model model) {
         model.addAttribute("teachers", teacherService.findAll());
-        return model;
+        return "teacher/list";
     }
 }
