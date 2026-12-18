@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{teacher.title}">Teachers</title>
+</head>
+<body>
+<h1 th:text="#{teacher.fileError}">File error</h1>
+<p th:text="#{${message}}"></p>
+<a th:href="@{/teachers/add}" th:text="#{app.back}">Back</a>
+</body>
+</html>
