@@ -1,4 +1,4 @@
-package uz.pdp.config;
+package uz.pdp.group.config;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.MessageSource;

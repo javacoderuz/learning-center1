@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{group.full.title}"></title>
+</head>
+<body>
+<a th:href="@{/home}" th:text="#{app.home}"></a>
+
+<h1 style="color:red" th:text="#{group.full.title}"></h1>
+<p th:text="${message}"></p>
+<p th:text="${path}"></p>
+
+<a th:href="@{/groups}" th:text="#{app.back}"></a>
+</body>
+</html>

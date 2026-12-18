@@ -4,7 +4,7 @@ import jakarta.servlet.MultipartConfigElement;
 import jakarta.servlet.ServletRegistration;
 import org.jspecify.annotations.Nullable;
 import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;
-import uz.pdp.config.WebMvcConfiguration;
+import uz.pdp.group.config.WebMvcConfiguration;
 
 public class DispatcherInitialization extends AbstractAnnotationConfigDispatcherServletInitializer {
    /* static  void (){
