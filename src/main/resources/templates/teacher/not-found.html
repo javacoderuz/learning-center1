@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title th:text="#{teacher.title}">Teachers</title>
 </head>
 <body>
-
+<h1 th:text="#{teacher.notFound}">Teacher not found</h1>
+<p th:text="${message}"></p>
+<p th:text="${path}"></p>
+<a th:href="@{/teachers}" th:text="#{app.back}">Back</a>
 </body>
 </html>
