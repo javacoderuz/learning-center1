@@ -97,4 +97,5 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
     public MultipartResolver multipartResolver() {
         return new StandardServletMultipartResolver();
     }
+
 }
