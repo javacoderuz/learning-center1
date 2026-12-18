@@ -9,5 +9,32 @@
 
 <h1 th:text="#{student.title}">Students</h1>
 
+<h1> <<< STUDENT LIST >>></h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID >>></th>
+        <th>FULL NAME >>></th>
+        <th>AGE >>></th>
+        <th>ACTION >>></th>
+        <th>PHOTO >>> >>></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student  : ${student}" th:object="${student}">
+        <td th:text="*{id}"></td>
+        <td th:text="*{fullName}"></td>
+        <td th:text="*{age}"></td>
+        <td th:text="*{action}"></td>
+        <td th:text="*{photo}"></td>
+
+
+        <td>
+            <a th:href="@{/student/delete/{id}(id=*{id})}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
 </body>
 </html>
