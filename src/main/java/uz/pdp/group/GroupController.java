@@ -1,38 +1,3 @@
-/*package uz.pdp.group;
-
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-@Controller
-@RequestMapping("/groups")
-public class GroupController {
-
-    @GetMapping
-    public String list() {
-        return "group/list";
-    }
-
-    private final GroupService groupService;
-    public GroupController(GroupService groupService) {
-        this.groupService = groupService;
-    }
-
-    @GetMapping
-    public String get(Model model) {
-        model.addAttribute("groups", groupService.groups);
-        return "groups";
-    }
-
-    @GetMapping("/delete/{id}")
-    public String delete(Model model, @PathVariable("id") Integer id) {
-        model.addAttribute("group", groupService.delete(id));
-        return "delete";
-    }
-
-}*/
 package uz.pdp.group;
 
 import jakarta.servlet.http.Cookie;
