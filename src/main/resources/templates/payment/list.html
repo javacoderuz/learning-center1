@@ -9,5 +9,44 @@
 
 <h1 th:text="#{payment.title}">Payments</h1>
 
+<p>
+    <a th:href="@{/payments}" th:text="#{payment.all}">All</a> |
+    <a th:href="@{/payments(type='CASH')}" th:text="#{payment.CASH}">Cash</a> |
+    <a th:href="@{/payments(type='CARD')}" th:text="#{payment.CARD}">Card</a>
+</p>
+
+<p><a th:href="@{/payments/add}" th:text="#{payment.add}">Add</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th th:text="#{payment.receipt}">Receipt</th>
+        <th th:text="#{payment.student}">Student</th>
+        <th th:text="#{payment.amount}">Amount</th>
+        <th th:text="#{payment.type}">Type</th>
+        <th th:text="#{payment.date}">Date</th>
+        <th th:text="#{payment.actions}">Actions</th>
+    </tr>
+    <tr th:each="payment : ${payments}" th:object="${payment}">
+        <td th:text="*{id}">1</td>
+        <td>
+            <img th:if="*{receipt != null}"
+                 th:src="@{/payments/image/{name}(name=*{receipt})}" width="50" alt="">
+        </td>
+        <td><a th:href="@{/payments/{id}(id=*{id})}" th:text="*{studentName}">Student</a></td>
+        <td th:text="${#numbers.formatDecimal(payment.amount, 0, 'WHITESPACE', 0, 'POINT')}">0</td>
+        <td th:switch="*{type}">
+            <span th:case="'CASH'" th:text="#{payment.CASH}">Cash</span>
+            <span th:case="'CARD'" th:text="#{payment.CARD}">Card</span>
+            <span th:case="*" th:text="*{type}">?</span>
+        </td>
+        <td th:text="${#temporals.format(payment.date, 'dd.MM.yyyy')}">01.12.2026</td>
+        <td><a th:href="@{/payments/delete/{id}(id=*{id})}" th:text="#{payment.delete}">Delete</a></td>
+    </tr>
+</table>
+
+<p><b><span th:text="#{payment.total}">Total</span>:
+    <span th:text="${#numbers.formatDecimal(total, 0, 'WHITESPACE', 0, 'POINT')}">0</span></b></p>
+
 </body>
 </html>

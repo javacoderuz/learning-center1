@@ -1,10 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>View</title>
+    <title th:text="#{payment.title}">Payments</title>
 </head>
 <body>
+<a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
+<div th:object="${payment}">
+    <h1><span th:text="#{payment.title}">Payments</span> #<span th:text="*{id}">1</span></h1>
+
+    <p th:if="*{receipt != null}">
+        <a th:href="@{/payments/image/{name}(name=*{receipt})}">
+            <img th:src="@{/payments/image/{name}(name=*{receipt})}" width="200" alt="">
+        </a>
+    </p>
+
+    <ul>
+        <li><span th:text="#{payment.student}">Student</span>: <span th:text="*{studentName}">Name</span></li>
+        <li><span th:text="#{payment.amount}">Amount</span>:
+            <span th:text="${#numbers.formatDecimal(payment.amount, 0, 'WHITESPACE', 0, 'POINT')}">0</span></li>
+        <li><span th:text="#{payment.type}">Type</span>:
+            <span th:switch="*{type}">
+                <span th:case="'CASH'" th:text="#{payment.CASH}">Cash</span>
+                <span th:case="'CARD'" th:text="#{payment.CARD}">Card</span>
+                <span th:case="*" th:text="*{type}">?</span>
+            </span></li>
+        <li><span th:text="#{payment.date}">Date</span>:
+            <span th:text="${#temporals.format(payment.date, 'dd.MM.yyyy')}">01.12.2026</span></li>
+    </ul>
+</div>
+
+<a th:href="@{/payments}" th:text="#{app.back}">Back</a>
 </body>
 </html>

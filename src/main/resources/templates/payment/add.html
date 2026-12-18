@@ -1,10 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title th:text="#{payment.addTitle}">New payment</title>
 </head>
 <body>
+<a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
+<h1 th:text="#{payment.addTitle}">New payment</h1>
+
+<form th:action="@{/payments/add}" method="post" enctype="multipart/form-data">
+    <p>
+        <label th:text="#{payment.student}">Student</label><br>
+        <input type="text" name="studentName" required>
+    </p>
+    <p>
+        <label th:text="#{payment.amount}">Amount</label><br>
+        <input type="number" name="amount" step="any" required>
+    </p>
+    <p>
+        <label th:text="#{payment.type}">Type</label><br>
+        <select name="type">
+            <option value="CASH" th:text="#{payment.CASH}">Cash</option>
+            <option value="CARD" th:text="#{payment.CARD}">Card</option>
+        </select>
+    </p>
+    <p>
+        <label th:text="#{payment.date}">Date</label><br>
+        <input type="date" name="date" required>
+    </p>
+    <p>
+        <label th:text="#{payment.receipt}">Receipt</label><br>
+        <input type="file" name="file" accept="image/*">
+    </p>
+    <button type="submit" th:text="#{payment.save}">Save</button>
+</form>
+
+<p><a th:href="@{/payments}" th:text="#{app.back}">Back</a></p>
 </body>
 </html>
