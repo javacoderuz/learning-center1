@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title th:text="#{teacher.title}">Teachers</title>
@@ -8,6 +8,28 @@
 <a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
 <h1 th:text="#{teacher.title}">Teachers</h1>
-
+<a th:href="@{/teachers/add}" th:text="#{teacher.add}">Add</a>
+<table>
+    <thead>
+    <tr>
+        <th th:text="#{teacher.id}">ID</th>
+        <th th:text="#{teacher.photo}">Photo</th>
+        <th th:text="#{teacher.name}">Name</th>
+        <th th:text="#{teacher.subject}">Subject</th>
+        <th th:text="#{teacher.experience}">Experience</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="teacher : ${teachers}" th:object="${teacher}">
+        <td th:text="*{id}"></td>
+        <td><img th:if="*{photo}" th:src="@{/teachers/image/{n}(n=*{photo})}" width="50" alt=""></td>
+        <td><a th:href="@{/teachers/{id}(id=*{id})}" th:text="*{fullName}"></a></td>
+        <td th:text="*{subject}"></td>
+        <td th:text="*{experience}"></td>
+        <td><a th:href="@{/teachers/delete/{id}(id=*{id})}" th:text="#{teacher.delete}">Delete</a></td>
+    </tr>
+    </tbody>
+</table>
 </body>
 </html>
