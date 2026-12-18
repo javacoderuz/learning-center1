@@ -8,10 +8,14 @@ public class StudentService {
     static Student student = new Student();
     static List<Student> activeStudents = new ArrayList<>();
     static List<Student> notActiveStudents = new ArrayList<>();
+    private final StudentDao studentDao;
 
+    public StudentService(StudentDao studentDao) {
+        this.studentDao = studentDao;
+    }
 
     public List<Student> findAll() {
-        return studentList;
+        return studentDao.findAll();
     }
 
     private String add(Student student) {
@@ -40,10 +44,12 @@ public class StudentService {
         return false;
     }
 
-    public List<Student> findById(Integer id) {
-        return studentList.stream()
-                .filter(student1 -> student1.getId().equals(id))
-                .toList();
+    public Student findById(Integer id) {
+       Student student = studentDao.findById(id);
+       if(student == null){
+           System.out.println("not found");
+       }
+       return student;
     }
 
     public String save(Student student) {
@@ -64,8 +70,6 @@ public class StudentService {
 
 
     public List<Student> findActiveStudents(){
-
-
         for (Student student1 : studentList) {
             if (Boolean.TRUE.equals(student.getActive())) {
                 activeStudents.add(student);

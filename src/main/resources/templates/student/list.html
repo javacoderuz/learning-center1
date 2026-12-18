@@ -21,7 +21,7 @@
     </tr>
     </thead>
     <tbody>
-    <tr th:each="student  : ${student}" th:object="${student}">
+    <tr th:each="students  : ${students}" th:object="${students}">
         <td th:text="*{id}"></td>
         <td th:text="*{fullName}"></td>
         <td th:text="*{age}"></td>
@@ -30,7 +30,7 @@
 
 
         <td>
-            <a th:href="@{/student/delete/{id}(id=*{id})}">Delete</a>
+            <a th:href="@{/students/delete/{id}(id=*{id})}">Delete</a>
         </td>
     </tr>
     </tbody>
