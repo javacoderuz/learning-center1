@@ -14,8 +14,4 @@ public class Course {
     private Double price;
     private Integer durationMonths;
     private String image;
-
-    public Course(String name) {
-        this.name = name;
-    }
 }
