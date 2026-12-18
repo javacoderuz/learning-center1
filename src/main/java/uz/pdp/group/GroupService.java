@@ -42,7 +42,7 @@ public class GroupService {
     public void join(Integer id) {
         Group group = findById(id);
         if (group.getStudentCount() >= group.getCapacity()) {
-            throw new GroupIsFullException("Guruh to'lgan: " + group.getName());
+            throw new GroupIsFullException("guruh to'lgan: " + group.getName());
         }
         group.setStudentCount(group.getStudentCount() + 1);
     }
