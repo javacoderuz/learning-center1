@@ -1,12 +1,16 @@
-package uz.pdp.config;
+package uz.pdp.group;
 
 import jakarta.servlet.MultipartConfigElement;
 import jakarta.servlet.ServletRegistration;
 import org.jspecify.annotations.Nullable;
 import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;
+import uz.pdp.group.config.WebMvcConfiguration;
 
-public class DispatcherInitialization
-        extends AbstractAnnotationConfigDispatcherServletInitializer {
+public class DispatcherInitialization extends AbstractAnnotationConfigDispatcherServletInitializer {
+   /* static  void (){
+
+        System.out.println("Dispetcer ishladi");
+    }*/
 
     @Override
     protected Class<?> @Nullable [] getRootConfigClasses() {
@@ -18,6 +22,7 @@ public class DispatcherInitialization
         return new Class[]{WebMvcConfiguration.class};
     }
 
+
     @Override
     protected String[] getServletMappings() {
         return new String[]{"/"};
@@ -27,4 +32,5 @@ public class DispatcherInitialization
     protected void customizeRegistration(ServletRegistration.Dynamic registration) {
         registration.setMultipartConfig(new MultipartConfigElement(""));
     }
+
 }
