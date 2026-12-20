@@ -8,6 +8,7 @@
 <a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
 <h1 th:text="#{teacher.title}">Teachers</h1>
+<p th:if="${message}" th:text="#{${message}}" style="color: green"></p>
 <a th:href="@{/teachers/add}" th:text="#{teacher.add}">Add</a>
 <table>
     <thead>
