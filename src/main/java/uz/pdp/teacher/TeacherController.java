@@ -1,5 +1,6 @@
 package uz.pdp.teacher;
 
+import jakarta.validation.Valid;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -7,6 +8,7 @@ import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import uz.pdp.teacher.entity.Teacher;
 import uz.pdp.teacher.service.TeacherService;
 
@@ -42,15 +45,21 @@ public class TeacherController {
     }
 
     @GetMapping("/add")
-    public String addPage() {
+    public String addPage(@ModelAttribute("teacher") Teacher teacher) {
         return "teacher/add";
     }
 
     @PostMapping("/add")
-    public String add(@ModelAttribute("teacher") Teacher teacher,
+    public String add(@Valid @ModelAttribute("teacher") Teacher teacher,
+                      BindingResult bindingResult,
                       @RequestParam("file") MultipartFile file,
-                      @RequestParam(value = "cvFile", required = false) MultipartFile cvFile) throws IOException {
+                      @RequestParam(value = "cvFile", required = false) MultipartFile cvFile,
+                      RedirectAttributes redirectAttributes) throws IOException {
+        if (bindingResult.hasErrors()) {
+            return "teacher/add";
+        }
         teacherService.save(teacher, file, cvFile);
+        redirectAttributes.addFlashAttribute("message", "teacher.saved");
         return "redirect:/teachers";
     }
 

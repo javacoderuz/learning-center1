@@ -8,18 +8,21 @@
 <a th:href="@{/teachers}" th:text="#{app.back}">Back</a>
 
 <h1 th:text="#{teacher.add}">Add</h1>
-<form th:action="@{/teachers/add}" method="post" enctype="multipart/form-data">
+<form th:action="@{/teachers/add}" th:object="${teacher}" method="post" enctype="multipart/form-data" novalidate>
     <p>
         <label for="fullName" th:text="#{teacher.name}">Name</label><br>
-        <input type="text" id="fullName" name="fullName" required>
+        <input type="text" id="fullName" th:field="*{fullName}" maxlength="100" required><br>
+        <span th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" style="color: red"></span>
     </p>
     <p>
         <label for="subject" th:text="#{teacher.subject}">Subject</label><br>
-        <input type="text" id="subject" name="subject" required>
+        <input type="text" id="subject" th:field="*{subject}" maxlength="100" required><br>
+        <span th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}" style="color: red"></span>
     </p>
     <p>
         <label for="experience" th:text="#{teacher.experience}">Experience</label><br>
-        <input type="number" id="experience" name="experience" min="0" required>
+        <input type="number" id="experience" th:field="*{experience}" min="0" max="60" required><br>
+        <span th:if="${#fields.hasErrors('experience')}" th:errors="*{experience}" style="color: red"></span>
     </p>
     <p>
         <label for="file" th:text="#{teacher.photo}">Photo</label><br>
