@@ -1,7 +1,6 @@
 package uz.pdp.course;
 
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
@@ -57,11 +56,13 @@ public class CourseController {
     }
 
     @PostMapping("/add")
-    public String add(@Valid @ModelAttribute Course course, BindingResult error,
-                      @RequestParam(name = "file", required = false) MultipartFile file) throws IOException {
+    public String add(@Valid @ModelAttribute("course") Course course, BindingResult error,
+                      @RequestParam(name = "file", required = false) MultipartFile file,
+                      Model model) throws IOException {
         if (error.hasErrors()) {
-            System.out.println(error);
-            return "/course/list";
+            model.addAttribute("view", "add");
+            model.addAttribute("levels", List.of("BEGINNER", "INTERMEDIATE", "ADVANCED"));
+            return "course/list";
         }
         courseService.save(course, file);
         return "redirect:/courses";
@@ -73,7 +74,6 @@ public class CourseController {
         return "redirect:/courses";
     }
 
-    // Rasm yuklanmagan kurslar uchun avtomatik muqova (SVG)
     @GetMapping(value = "/cover/{id}", produces = "image/svg+xml")
     @ResponseBody
     public String cover(@PathVariable("id") Integer id) {
@@ -90,7 +90,6 @@ public class CourseController {
             """.formatted(color, name);
     }
 
-    // Yuklangan rasmni ko'rsatish
     @GetMapping("/image/{fileName:.+}")
     @ResponseBody
     public ResponseEntity<Resource> image(@PathVariable("fileName") String fileName) throws IOException {
