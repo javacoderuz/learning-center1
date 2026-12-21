@@ -6,7 +6,6 @@
 </head>
 <body>
 
-<!-- ============ RO'YXAT ============ -->
 <div th:if="${view == 'list'}">
     <a th:href="@{/home}">Bosh sahifa</a>
     <h1>Kurslar</h1>
@@ -63,7 +62,6 @@
     <p th:if="${#lists.isEmpty(courses)}">Kurslar topilmadi</p>
 </div>
 
-<!-- ============ BATAFSIL ============ -->
 <div th:if="${view == 'detail'}">
     <a th:href="@{/courses}">Kurslar</a>
     <h1 th:text="${course.name}"></h1>
@@ -91,7 +89,6 @@
     </table>
 </div>
 
-<!-- ============ QO'SHISH ============ -->
 <div th:if="${view == 'add'}">
     <a th:href="@{/courses}">Kurslar</a>
     <h1>Kurs qo'shish</h1>
