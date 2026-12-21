@@ -1,4 +1,4 @@
-package uz.pdp.config;
+package uz.pdp.group.config;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.MessageSource;
@@ -57,6 +57,7 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
     public ThymeleafViewResolver viewResolver() {
         ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
         viewResolver.setTemplateEngine(templateEngine());
+
         viewResolver.setCharacterEncoding("UTF-8");
         viewResolver.setOrder(1);
         return viewResolver;
