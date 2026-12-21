@@ -1,13 +1,114 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="#{course.title}">Courses</title>
+    <title>Kurslar</title>
 </head>
 <body>
-<a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
-<h1 th:text="#{course.title}">Courses</h1>
+<!-- ============ RO'YXAT ============ -->
+<div th:if="${view == 'list'}">
+    <a th:href="@{/home}">Bosh sahifa</a>
+    <h1>Kurslar</h1>
+
+    <form th:action="@{/courses}" method="get">
+        <input type="text" name="search" th:value="${search}" placeholder="Qidirish">
+        <input type="number" name="maxPrice" th:value="${maxPrice}" placeholder="Maks. narx">
+        <button type="submit">Qidirish</button>
+    </form>
+
+    <p><a th:href="@{/courses/add}">Qo'shish</a></p>
+
+    <table border="1" cellpadding="8" cellspacing="0" th:if="${!#lists.isEmpty(courses)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Muqova</th>
+            <th>Nomi</th>
+            <th>Daraja</th>
+            <th>Narxi (so'm)</th>
+            <th>Davomiyligi (oy)</th>
+            <th>Amallar</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${courses}">
+            <td th:text="${c.id}"></td>
+            <td>
+                <img th:if="${c.image != null}"
+                     th:src="@{/courses/image/{img}(img=${c.image})}" width="88" height="52" alt="">
+                <img th:if="${c.image == null}"
+                     th:src="@{/courses/cover/{id}(id=${c.id})}" width="88" height="52" alt="">
+            </td>
+            <td><a th:href="@{/courses/{id}(id=${c.id})}" th:text="${c.name}"></a></td>
+            <td th:switch="${c.level}">
+                <span th:case="'BEGINNER'">Boshlang'ich</span>
+                <span th:case="'INTERMEDIATE'">O'rta</span>
+                <span th:case="'ADVANCED'">Yuqori</span>
+            </td>
+            <td th:text="${#numbers.formatDecimal(c.price, 1, 'WHITESPACE', 0, 'POINT')}"></td>
+            <td th:text="${c.durationMonths}"></td>
+            <td>
+                <form th:action="@{/courses/{id}/delete(id=${c.id})}" method="post" style="margin:0">
+                    <button type="submit"
+                            style="background:none;border:none;padding:0;color:blue;text-decoration:underline;cursor:pointer;font:inherit">
+                        O'chirish
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(courses)}">Kurslar topilmadi</p>
+</div>
+
+<!-- ============ BATAFSIL ============ -->
+<div th:if="${view == 'detail'}">
+    <a th:href="@{/courses}">Kurslar</a>
+    <h1 th:text="${course.name}"></h1>
+
+    <img th:if="${course.image != null}"
+         th:src="@{/courses/image/{img}(img=${course.image})}" width="176" alt="">
+    <img th:if="${course.image == null}"
+         th:src="@{/courses/cover/{id}(id=${course.id})}" width="176" alt="">
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr><th>ID</th><td th:text="${course.id}"></td></tr>
+        <tr>
+            <th>Daraja</th>
+            <td th:switch="${course.level}">
+                <span th:case="'BEGINNER'">Boshlang'ich</span>
+                <span th:case="'INTERMEDIATE'">O'rta</span>
+                <span th:case="'ADVANCED'">Yuqori</span>
+            </td>
+        </tr>
+        <tr>
+            <th>Narxi (so'm)</th>
+            <td th:text="${#numbers.formatDecimal(course.price, 1, 'WHITESPACE', 0, 'POINT')}"></td>
+        </tr>
+        <tr><th>Davomiyligi (oy)</th><td th:text="${course.durationMonths}"></td></tr>
+    </table>
+</div>
+
+<!-- ============ QO'SHISH ============ -->
+<div th:if="${view == 'add'}">
+    <a th:href="@{/courses}">Kurslar</a>
+    <h1>Kurs qo'shish</h1>
+
+    <form th:action="@{/courses/add}" method="post" enctype="multipart/form-data">
+        <p>Nomi: <input type="text" name="name" required></p>
+        <p>Daraja:
+            <select name="level">
+                <option th:each="l : ${levels}" th:value="${l}" th:text="${l}"></option>
+            </select>
+        </p>
+        <p>Narxi (so'm): <input type="number" name="price" required></p>
+        <p>Davomiyligi (oy): <input type="number" name="durationMonths" required></p>
+        <p>Muqova: <input type="file" name="file" accept="image/*"></p>
+        <button type="submit">Saqlash</button>
+    </form>
+</div>
 
 </body>
 </html>
