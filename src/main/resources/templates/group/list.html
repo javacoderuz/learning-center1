@@ -1,13 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="#{group.title}">Groups</title>
+    <title th:text="#{group.title}"></title>
 </head>
 <body>
-<a th:href="@{/home}" th:text="#{app.home}">Home</a>
+<a th:href="@{/home}" th:text="#{app.home}"></a>
 
-<h1 th:text="#{group.title}">Groups</h1>
+<h1 th:text="#{group.title}"></h1>
 
+<p th:if="${lastGroup != null}">
+    <span th:text="#{group.last}"></span>: <b th:text="${lastGroup}"></b>
+</p>
+
+<a th:href="@{/groups/add}" th:text="#{group.add}"></a>
+
+<table border="=1">
+    <tr>
+        <th th:text="#{group.id}"></th>
+        <th th:text="#{group.name}"></th>
+        <th th:text="#{group.courseName}"></th>
+        <th th:text="#{group.capacity}"></th>
+        <th th:text="#{group.studentCount}"></th>
+        <th th:text="#{group.free}"></th>
+        <th th:text="#{group.image}"></th>
+        <th></th>
+    </tr>
+    <tr th:each="g : ${groups}">
+        <td th:text="${g.id}"></td>
+        <td><a th:href="@{/groups/{id}(id=${g.id})}" th:text="${g.name}"></a></td>
+        <td th:text="${g.courseName}"></td>
+        <td th:text="${g.capacity}"></td>
+        <td th:text="${g.studentCount}"></td>
+
+        <td><img th:if="${g.image != null}" th:src="@{/groups/image/{n}(n=${g.image})}" width="50"></td>
+        <td><a th:href="@{/groups/delete/{id}(id=${g.id})}" th:text="#{group.delete}"></a></td>
+    </tr>
+</table>
 </body>
 </html>
