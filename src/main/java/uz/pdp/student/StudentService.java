@@ -1,13 +1,11 @@
 package uz.pdp.student;
 
-import java.util.ArrayList;
+import org.springframework.stereotype.Service;
+
 import java.util.List;
 
+@Service
 public class StudentService {
-    static List<Student> studentList = new ArrayList<>();
-    static Student student = new Student();
-    static List<Student> activeStudents = new ArrayList<>();
-    static List<Student> notActiveStudents = new ArrayList<>();
     private final StudentDao studentDao;
 
     public StudentService(StudentDao studentDao) {
@@ -18,75 +16,32 @@ public class StudentService {
         return studentDao.findAll();
     }
 
-    private String add(Student student) {
-        studentList.add(student);
-        return "Student qo'shildi";
-
-    }
-
-    private String delete(int enteredId) {
-        Student student = new Student();
-        if (student.getId() == enteredId) {
-            studentList.remove(student);
-        } else {
-            System.out.println("Bunday id mavjud emas");
-        }
-
-        return "O'chirildi";
-
-    }
-
-    private Boolean activeStudents(Student activeStudent) {
-        if (activeStudent.getActive() == null || activeStudent.getActive().toString().equals("false")) {
-
-
-        }
-        return false;
-    }
-
     public Student findById(Integer id) {
-       Student student = studentDao.findById(id);
-       if(student == null){
-           System.out.println("not found");
-       }
-       return student;
+        Student student = studentDao.findById(id);
+        if (student == null) {
+            throw new StudentNotFoundException("Student not found by id '" + id + "'");
+        }
+        return student;
     }
 
-    public String save(Student student) {
-        if (student.getId() == null &&
-                student.getActive() == null &&
-                student.getAge() == null &&
-                student.getFullName() == null &&
-                student.getPhoto() == null){
-            System.out.println("oxirgcha toldiring");
-        } else {
-            studentList.add(student);
-        }
-
-   return "yoq" ;
+    public void save(Student student) {
+        studentDao.save(student);
     }
 
+    public void delete(Integer id) {
+        findById(id);
+        studentDao.delete(id);
+    }
 
-
-
-    public List<Student> findActiveStudents(){
-        for (Student student1 : studentList) {
-            if (Boolean.TRUE.equals(student.getActive())) {
-                activeStudents.add(student);
-            }
-        }
-        return activeStudents;
+    public List<Student> findActiveStudents() {
+        return findAll().stream()
+                .filter(s -> Boolean.TRUE.equals(s.getActive()))
+                .toList();
     }
 
     public List<Student> findNotActiveStudents() {
-        notActiveStudents.clear();
-
-        for (Student student1 : studentList) {
-            if (Boolean.FALSE.equals(student.getActive())) {
-                notActiveStudents.add(student);
-            }
-        }
-
-        return notActiveStudents;
+        return findAll().stream()
+                .filter(s -> !Boolean.TRUE.equals(s.getActive()))
+                .toList();
     }
 }

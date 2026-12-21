@@ -3,9 +3,11 @@ package uz.pdp.student;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Repository
 public class StudentDao {
     private final JdbcTemplate jdbcTemplate;
     private final RowMapper<Student> rowMapper = new BeanPropertyRowMapper<>(Student.class);
@@ -22,7 +24,7 @@ public class StudentDao {
     }
 
     public void save(Student student) {
-        var sql = "insert into students (fullName , age , active , photo ) values (????)";
+        var sql = "insert into students (fullName , age , active , photo ) values (?, ?, ?, ?)";
         jdbcTemplate.update(sql, student.getFullName(), student.getAge(), student.getActive(), student.getPhoto());
     }
 
