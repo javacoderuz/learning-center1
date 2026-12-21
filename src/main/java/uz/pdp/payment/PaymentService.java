@@ -15,7 +15,7 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
-public class PaymentService {
+public class  PaymentService {
 
     private static final Path UPLOAD_DIR = Paths.get("learning-center-uploads/payment");
 
@@ -31,7 +31,7 @@ public class PaymentService {
 
         payments.add(new Payment(
                 idGenerator.getAndIncrement(),
-                "Ali Valiyev",
+                "Ali",
                 1200000.0,
                 "CARD",
                 LocalDate.of(2026, 12, 1),
@@ -39,7 +39,7 @@ public class PaymentService {
         ));
         payments.add(new Payment(
                 idGenerator.getAndIncrement(),
-                "Madina Karimova",
+                "Mirabror",
                 850000.0,
                 "CASH",
                 LocalDate.of(2026, 12, 5),
