@@ -1,10 +1,44 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Adding a Student</title>
+    <title>Student Add</title>
 </head>
 <body>
+
+<h1>Yangi talaba qo'shish</h1>
+
+<form th:action="@{/students/add}"
+      th:object="${student}"
+      method="post"
+      enctype="multipart/form-data">
+
+    Ism:
+    <input type="text" th:field="*{fullName}" required>
+    <br><br>
+
+    Telefon:
+    <input type="text" th:field="*{phone}" required>
+    <br><br>
+
+    Yosh:
+    <input type="number" th:field="*{age}" required>
+    <br><br>
+
+    Faol:
+    <input type="checkbox" th:field="*{active}">
+    <br><br>
+
+    Rasm:
+    <input type="file" name="file" accept="image/*">
+    <br><br>
+
+    <button type="submit">Saqlash</button>
+
+</form>
+
+<a th:href="@{/students}">Orqaga</a>
 
 </body>
 </html>

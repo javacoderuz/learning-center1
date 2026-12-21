@@ -1,10 +1,18 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Not Found</title>
 </head>
 <body>
+
+<h1>Talaba topilmadi!</h1>
+
+<p th:text="${message}"></p>
+<p>Manzil: <span th:text="${path}"></span></p>
+
+<a th:href="@{/students}">Orqaga</a>
 
 </body>
 </html>

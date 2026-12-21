@@ -1,39 +1,63 @@
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title th:text="#{student.title}">Students</title>
 </head>
 <body>
+
 <a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
 <h1 th:text="#{student.title}">Students</h1>
 
-<h1> <<< STUDENT LIST >>></h1>
-<table>
-    <thead>
-    <tr>
-        <th>ID >>></th>
-        <th>FULL NAME >>></th>
-        <th>AGE >>></th>
-        <th>ACTION >>></th>
-        <th>PHOTO >>> >>></th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="students  : ${students}" th:object="${students}">
-        <td th:text="*{id}"></td>
-        <td th:text="*{fullName}"></td>
-        <td th:text="*{age}"></td>
-        <td th:text="*{action}"></td>
-        <td th:text="*{photo}"></td>
+<a th:href="@{/students}">Hammasi</a> |
+<a th:href="@{/students(active=true)}">Faollar</a> |
+<a th:href="@{/students(active=false)}">Faol emaslar</a>
 
+<br><br>
+
+<a th:href="@{/students/add}">Yangi talaba qo'shish</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Rasm</th>
+        <th>Ism</th>
+        <th>Telefon</th>
+        <th>Yosh</th>
+        <th>Holati</th>
+        <th>Amallar</th>
+    </tr>
+
+    <tr th:each="s : ${students}">
+        <td th:text="${s.id}"></td>
 
         <td>
-            <a th:href="@{/students/delete/{id}(id=*{id})}">Delete</a>
+            <img th:if="${s.photo != null}"
+                 th:src="@{/students/image/{name}(name=${s.photo})}"
+                 width="50">
+        </td>
+
+        <td>
+            <span th:text="${s.fullName}"></span>
+            <span th:if="${s.age < 18}">(voyaga yetmagan)</span>
+        </td>
+
+        <td th:text="${s.phone}"></td>
+        <td th:text="${s.age}"></td>
+
+        <td>
+            <span th:if="${s.active}" th:text="#{student.active}"></span>
+            <span th:unless="${s.active}" th:text="#{student.inactive}"></span>
+        </td>
+
+        <td>
+            <a th:href="@{/students/{id}(id=${s.id})}">Ko'rish</a>
+            |
+            <a th:href="@{/students/delete/{id}(id=${s.id})}">O'chirish</a>
         </td>
     </tr>
-    </tbody>
 </table>
 
 </body>

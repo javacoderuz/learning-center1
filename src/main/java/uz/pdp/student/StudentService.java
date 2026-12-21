@@ -24,7 +24,7 @@ public class StudentService {
 
     }
 
-    private String delete(int enteredId) {
+    String delete(int enteredId) {
         Student student = new Student();
         if (student.getId() == enteredId) {
             studentList.remove(student);
